@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aigerim Zhunisbekova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;
+    --ink:#23302F;
+    --muted:#697571;
+    --accent:#2F5D50;
+    --accent-soft:#E4EDE8;
+    --line:#E2DDD2;
+    --tag:#8A7A55;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:72px 28px 96px;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);transition:border-color .15s ease;}
+  a:hover{border-bottom-color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
+
+  /* Header */
+  header{margin-bottom:46px;}
+  .avatar{
+    width:112px;height:112px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:0 0 22px;
+    background:var(--accent-soft);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Fraunces",serif;
+    font-size:2rem;color:var(--accent);
+    overflow:hidden;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .name{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:clamp(2.4rem,6vw,3.3rem);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin:0 0 6px;
+  }
+  .name-alt{
+    font-family:"Fraunces",serif;
+    font-weight:400;
+    font-size:1.15rem;
+    color:var(--muted);
+    margin:0 0 22px;
+  }
+  .tagline{
+    font-size:1.06rem;
+    color:var(--ink);
+    margin:0;
+    max-width:60ch;
+  }
+  .tagline .place{color:var(--muted);}
+
+  /* Section scaffold */
+  section{
+    border-top:1px solid var(--line);
+    padding-top:30px;
+    margin-top:42px;
+  }
+  .eyebrow{
+    font-family:"Inter",sans-serif;
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 18px;
+  }
+  p{margin:0 0 14px;}
+  .lead{max-width:62ch;}
+
+  /* Research interests */
+  ul.interests{list-style:none;margin:0;padding:0;}
+  ul.interests li{
+    position:relative;
+    padding-left:24px;
+    margin-bottom:12px;
+    max-width:62ch;
+  }
+  ul.interests li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.62em;
+    width:9px;height:9px;
+    background:var(--accent);
+    border-radius:2px;
+    transform:rotate(45deg);
+  }
+
+  /* Contact links */
+  .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;font-size:.97rem;}
+  .email{font-weight:500;}
+
+  /* Entry list (education, research, teaching) */
+  .entry{margin-bottom:26px;}
+  .entry:last-child{margin-bottom:0;}
+  .entry-head{
+    display:flex;justify-content:space-between;
+    align-items:baseline;gap:16px;flex-wrap:wrap;
+  }
+  .entry-title{font-weight:600;font-size:1.04rem;margin:0;}
+  .entry-date{color:var(--muted);font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .entry-sub{color:var(--ink);margin:2px 0 8px;font-size:.97rem;}
+  .entry-sub em{color:var(--muted);font-style:italic;}
+  .entry-note{color:var(--muted);font-size:.93rem;margin:0;}
+  .entry ul{margin:8px 0 0;padding-left:20px;}
+  .entry ul li{margin-bottom:6px;font-size:.95rem;color:#3a4644;}
+
+  /* News */
+  .news{list-style:none;margin:0;padding:0;}
+  .news li{
+    display:grid;
+    grid-template-columns:84px 1fr;
+    gap:14px;
+    padding:11px 0;
+    border-bottom:1px dotted var(--line);
+    font-size:.95rem;
+  }
+  .news li:last-child{border-bottom:none;}
+  .news .date{
+    color:var(--tag);
+    font-weight:600;
+    font-size:.78rem;
+    letter-spacing:.04em;
+    padding-top:3px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* Reports */
+  .report{margin-bottom:16px;font-size:.93rem;color:#3a4644;max-width:64ch;}
+  .report .me{color:var(--ink);font-weight:600;}
+  .report em{font-style:italic;}
+
+  /* Languages */
+  .langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;}
+  .lang{
+    background:var(--accent-soft);
+    color:var(--accent);
+    padding:5px 13px;
+    border-radius:20px;
+    font-size:.86rem;
+    font-weight:500;
+  }
+  .lang span{color:var(--muted);font-weight:400;}
+
+  footer{
+    margin-top:56px;padding-top:24px;
+    border-top:1px solid var(--line);
+    color:var(--muted);font-size:.83rem;
+  }
+
+  @media (max-width:480px){
+    .wrap{padding:48px 20px 64px;}
+    .news li{grid-template-columns:1fr;gap:2px;}
+    .news .date{padding-top:0;}
+    .entry-date{font-size:.82rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="avatar"><img src="photo.jpg" alt="Aigerim Zhunisbekova" onerror="this.style.display='none';this.parentNode.textContent='AZ';"></div>
+    <h1 class="name">Aigerim Zhunisbekova</h1>
+    <p class="name-alt">Айгерім Жүнісбекова</p>
+    <p class="tagline">
+      M.A. candidate in Education with a concentration in Special Education at Sonoma State University, advised by Dr. Elizabeth Ducy. My work centers on inclusive classrooms, the preparation of paraeducators, and support for children with autism and developmental differences.
+      <span class="place"><br>Guerneville, California</span>
+    </p>
+  </header>
+
+  <section>
+    <p class="eyebrow">Research Interests</p>
+    <ul class="interests">
+      <li>Inclusive education and the professional development paraeducators need to support children with disabilities in general education classrooms.</li>
+      <li>Qualitative methods, including reflexive thematic analysis, interviewing, and the cross language adaptation of psychological measures.</li>
+      <li>Autism support and assessment, from early childhood practice to emerging questions about technology in screening and learning.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Contact</p>
+    <p class="lead">The best way to reach me is by email.</p>
+    <div class="links">
+      <a class="email" href="mailto:zhunisbeko@sonoma.edu">zhunisbeko@sonoma.edu</a>
+      <a href="#" target="_blank" rel="noopener">Curriculum Vitae</a>
+      <a href="#" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="#" target="_blank" rel="noopener">ORCID</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">News</p>
+    <ul class="news">
+      <li><span class="date">2026</span><span>Joined the Council for Exceptional Children as a student member.</span></li>
+      <li><span class="date">2026</span><span>Continuing my thesis on the professional development paraeducators describe needing for inclusive classrooms, advised by Dr. Elizabeth Ducy.</span></li>
+      <li><span class="date">2025</span><span>Began as a Research Fellow on the Biliteracy and Content Area Integrated Preparation project at Sonoma State.</span></li>
+      <li><span class="date">2024</span><span>Recorded thirty bilingual video lectures (Russian and Kazakh) on inclusive education and the training of paraeducators.</span></li>
+      <li><span class="date">2023</span><span>Co-authored three research reports on artificial intelligence in autism assessment and digital work for autistic adults with Aestima.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="eyebrow">Education</p>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Sonoma State University</p>
+        <span class="entry-date">Expected Dec 2026</span>
+      </div>
+      <p class="entry-sub">M.A. in Education, Concentration in Special Education &nbsp;<em>GPA 4.0 / 4.0</em></p>
+      <p class="entry-note">Thesis in progress: <em>What paraeducators would teach: A qualitative study of professional development design in inclusive classrooms.</em> Advisor: Dr. Elizabeth Ducy.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Saint Petersburg State University</p>
+        <span class="entry-date">2015</span>
+      </div>
+      <p class="entry-sub">M.A. in Counseling Psychology, Diploma with Distinction &nbsp;<em>GPA 3.86 / 4.0</em></p>
+      <p class="entry-note">Thesis: validity of the projective test &#x201C;Three Stories&#x201D; as a tool to assess the emotional repertoire of preschool children.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Al-Farabi Kazakh National University</p>
+        <span class="entry-date">2013</span>
+      </div>
+      <p class="entry-sub">B.A. in Psychology, Diploma with Distinction &nbsp;<em>GPA 3.94 / 4.0</em></p>
+      <p class="entry-note">Thesis: adaptation and translation into Kazakh of the Individual Typological Questionnaire (Sobchik, L.N.).</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Research Experience</p>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Graduate Researcher, Sonoma State University</p>
+        <span class="entry-date">2025 to present</span>
+      </div>
+      <p class="entry-sub"><em>Master&#x2019;s thesis. Advisor: Dr. Elizabeth Ducy</em></p>
+      <ul>
+        <li>Designed a qualitative study of how paraeducators describe the professional development they need for inclusive classrooms, with up to twenty participants.</li>
+        <li>Recruiting paraeducators across U.S. public schools, conducting semi-structured interviews, and coding in Dedoose using reflexive thematic analysis.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Research Fellow, BCAIP Project</p>
+        <span class="entry-date">Dec 2025 to Feb 2026</span>
+      </div>
+      <p class="entry-sub"><em>Biliteracy and Content Area Integrated Preparation, Sonoma State University</em></p>
+      <ul>
+        <li>Coded and analyzed qualitative interview transcripts using an established protocol and contributed to a written analysis report.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Researcher, Aestima</p>
+        <span class="entry-date">Apr to Dec 2023</span>
+      </div>
+      <p class="entry-sub"><em>Supervisor: Dr. Marta G&#x142;owacka, Lead Researcher. Latvia</em></p>
+      <ul>
+        <li>Co-authored three literature review reports on artificial intelligence in autism assessment and digital employment for autistic adults.</li>
+        <li>Curated the knowledge base for a domain-specific language model by screening, tagging, and categorizing research papers, books, and video sources.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Research Reports</p>
+    <p class="entry-note" style="margin-bottom:16px;">Co-authored, not peer reviewed.</p>
+
+    <p class="report">Grimmelberg, D., Volkov, V., Raucher, G., <span class="me">Zhunisbekova, A.</span>, G&#x142;owacka, M., Roitman, P., Gutshabash, M., Irbe, R., Letychevskyi, O., &amp; Sikarova, R. (2023). <em>Artificial intelligence for screening and assessment of autism: State of the art. Direction to further research.</em> Aestima. <a href="https://doi.org/10.13140/RG.2.2.31905.58726" target="_blank" rel="noopener">doi.org/10.13140/RG.2.2.31905.58726</a></p>
+
+    <p class="report">Grimmelberg, D., G&#x142;owacka, M., <span class="me">Zhunisbekova, A.</span>, &amp; Volkov, V. (2023). <em>Employment and money-making opportunities in the digital world for individuals with ASD: A strategic foresight approach.</em> Aestima. <a href="https://doi.org/10.13140/RG.2.2.25624.78084" target="_blank" rel="noopener">doi.org/10.13140/RG.2.2.25624.78084</a></p>
+
+    <p class="report">Grimmelberg, D., G&#x142;owacka, M., Gutshabash, M., Raucher, G., <span class="me">Zhunisbekova, A.</span>, &amp; Barbars, A. (2023). <em>Web 3.0 and money-making opportunities for autistic people.</em> Aestima. <a href="https://doi.org/10.13140/RG.2.2.26860.95361" target="_blank" rel="noopener">doi.org/10.13140/RG.2.2.26860.95361</a></p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Teaching</p>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Developer and Instructor</p>
+        <span class="entry-date">2021, 2024</span>
+      </div>
+      <p class="entry-sub">Professional Development Program in Inclusive Education and Training of Paraeducators, accredited by the Ministry of Education of Kazakhstan</p>
+      <ul>
+        <li>Delivered the program at El-Zhan Inclusive Kindergarten, training over one hundred educators and paraprofessionals.</li>
+        <li>Recorded thirty video lectures, fifteen in Russian and fifteen in Kazakh, for the program at OquNow.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Languages</p>
+    <div class="langs">
+      <span class="lang">Kazakh <span>native</span></span>
+      <span class="lang">Russian <span>native</span></span>
+      <span class="lang">English <span>advanced</span></span>
+      <span class="lang">French <span>basic</span></span>
+    </div>
+  </section>
+
+  <footer>
+    &copy; Aigerim Zhunisbekova 2026
+  </footer>
+
+</div>
+</body>
+</html>
